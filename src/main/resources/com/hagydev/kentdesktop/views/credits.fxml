@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Módulo de créditos (20% de interés, pagos diarios o semanales) -->
+<BorderPane styleClass="module"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hagydev.kentdesktop.modules.CreditsController">
+
+    <top>
+        <VBox styleClass="module-header">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="Créditos" styleClass="module-title"/>
+                    <Label text="Préstamos otorgados con 20% de interés" styleClass="module-subtitle"/>
+                </VBox>
+                <Button minWidth="-Infinity" text="+ Nuevo crédito" styleClass="btn-primary" onAction="#handleNew"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <TextField fx:id="searchField" promptText="Buscar por cliente o #crédito" prefWidth="250" minWidth="160"/>
+                <ComboBox fx:id="statusFilter" prefWidth="170"/>
+                <Label fx:id="countLabel" styleClass="muted" minWidth="-Infinity">
+                    <HBox.margin><Insets left="6"/></HBox.margin>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button minWidth="-Infinity" fx:id="editButton" text="Editar monto" styleClass="btn-secondary" onAction="#handleEdit"/>
+                <Button minWidth="-Infinity" fx:id="closeButton" text="Cerrar crédito" styleClass="btn-danger" onAction="#handleClose"/>
+                <Button minWidth="-Infinity" text="Actualizar" styleClass="btn-secondary" onAction="#handleRefresh"/>
+            </HBox>
+
+            <Label fx:id="noticeLabel" styleClass="notice" visible="false"
+                   maxWidth="Infinity" wrapText="true"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="table" styleClass="data-table">
+            <columns>
+                <!-- Anchos pensados para caber sin scroll en la ventana por defecto (1240 px) -->
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="45" maxWidth="70" styleClass="id-cell"/>
+                <TableColumn fx:id="clientColumn" text="CLIENTE" prefWidth="155" styleClass="strong"/>
+                <TableColumn fx:id="amountColumn" text="PRESTADO" prefWidth="90" styleClass="money"/>
+                <TableColumn fx:id="totalColumn" text="TOTAL" prefWidth="90" styleClass="money"/>
+                <TableColumn fx:id="installmentColumn" text="CUOTA" prefWidth="80" styleClass="money"/>
+                <TableColumn fx:id="frequencyColumn" text="PAGOS" prefWidth="75"/>
+                <TableColumn fx:id="endColumn" text="VENCE" prefWidth="95"/>
+                <TableColumn fx:id="progressColumn" text="AVANCE" prefWidth="110"/>
+                <TableColumn fx:id="balanceColumn" text="SALDO" prefWidth="90" styleClass="money"/>
+                <TableColumn fx:id="statusColumn" text="ESTADO" prefWidth="95"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- Panel lateral de alta / edición -->
+    <right>
+        <VBox fx:id="formPanel" styleClass="form-panel" prefWidth="340" minWidth="310">
+            <BorderPane.margin><Insets left="16"/></BorderPane.margin>
+
+            <HBox alignment="CENTER_LEFT">
+                <Label fx:id="formTitle" styleClass="form-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button minWidth="-Infinity" text="×" styleClass="btn-icon" onAction="#handleCancel"/>
+            </HBox>
+
+            <Label fx:id="editHint" styleClass="form-info" maxWidth="Infinity" wrapText="true"
+                   text="Solo se puede modificar el monto. El total, la cuota y la fecha final se recalculan."/>
+
+            <VBox styleClass="field">
+                <Label text="Cliente *" styleClass="field-label"/>
+                <ComboBox fx:id="clientCombo" promptText="Selecciona un cliente" maxWidth="Infinity"/>
+                <Label fx:id="clientHint" text="Solo aparecen clientes sin un crédito activo." styleClass="field-hint"/>
+            </VBox>
+            <VBox styleClass="field">
+                <Label text="Monto prestado *" styleClass="field-label"/>
+                <TextField fx:id="amountField" promptText="Ej. 5000"/>
+            </VBox>
+            <HBox spacing="10">
+                <VBox styleClass="field" HBox.hgrow="ALWAYS" prefWidth="150">
+                    <Label text="Frecuencia *" styleClass="field-label"/>
+                    <ComboBox fx:id="frequencyCombo" maxWidth="Infinity"/>
+                </VBox>
+                <VBox styleClass="field" HBox.hgrow="ALWAYS" prefWidth="150">
+                    <Label text="Fecha de inicio *" styleClass="field-label"/>
+                    <DatePicker fx:id="startDatePicker" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+
+            <!-- Vista previa del cálculo (el servidor hace el cálculo definitivo) -->
+            <GridPane styleClass="summary-box">
+                <columnConstraints>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints halignment="RIGHT"/>
+                </columnConstraints>
+                <Label text="Total a pagar (+20%)" styleClass="summary-label"
+                       GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="totalPreview" styleClass="summary-total"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label fx:id="installmentHint" styleClass="summary-label"
+                       GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="installmentPreview" styleClass="summary-value"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Fecha final estimada" styleClass="summary-label"
+                       GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="endPreview" styleClass="summary-value"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label fx:id="formError" styleClass="form-error" visible="false"
+                   maxWidth="Infinity" wrapText="true"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <HBox spacing="8" alignment="CENTER_RIGHT">
+                <Button minWidth="-Infinity" text="Cancelar" styleClass="btn-secondary" onAction="#handleCancel"/>
+                <Button minWidth="-Infinity" fx:id="saveButton" text="Guardar" styleClass="btn-primary" onAction="#handleSave"/>
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>

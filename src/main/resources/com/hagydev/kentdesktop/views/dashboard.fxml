@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Pantalla de inicio con indicadores de la cartera -->
+<BorderPane styleClass="module"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hagydev.kentdesktop.modules.DashboardController">
+
+    <top>
+        <VBox styleClass="module-header">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label fx:id="greetingLabel" styleClass="module-title"/>
+                    <Label fx:id="dateLabel" styleClass="module-subtitle"/>
+                </VBox>
+                <Button minWidth="-Infinity" text="Actualizar" styleClass="btn-secondary" onAction="#handleRefresh"/>
+            </HBox>
+
+            <Label fx:id="noticeLabel" styleClass="notice, notice-error"
+                   maxWidth="Infinity" wrapText="true"/>
+
+            <!-- Indicadores -->
+            <HBox spacing="14">
+                <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="CLIENTES" styleClass="kpi-label"/>
+                    <Label fx:id="clientsValue" text="…" styleClass="kpi-value"/>
+                    <Label text="registrados" styleClass="kpi-hint"/>
+                </VBox>
+                <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="CRÉDITOS ACTIVOS" styleClass="kpi-label"/>
+                    <Label fx:id="activeCreditsValue" text="…" styleClass="kpi-value"/>
+                    <Label fx:id="activeCreditsHint" styleClass="kpi-hint"/>
+                </VBox>
+                <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="POR COBRAR" styleClass="kpi-label"/>
+                    <Label fx:id="portfolioValue" text="…" styleClass="kpi-value"/>
+                    <Label text="saldo de créditos activos" styleClass="kpi-hint"/>
+                </VBox>
+                <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="COBRADO HOY" styleClass="kpi-label"/>
+                    <Label fx:id="collectedTodayValue" text="…" styleClass="kpi-value"/>
+                    <Label fx:id="collectedTodayHint" styleClass="kpi-hint"/>
+                </VBox>
+                <VBox styleClass="kpi-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                    <Label text="VENCIDOS" styleClass="kpi-label"/>
+                    <Label fx:id="overdueValue" text="…" styleClass="kpi-value, kpi-value-danger"/>
+                    <Label text="con saldo tras su fecha final" styleClass="kpi-hint"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="16">
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Últimos pagos" styleClass="section-title"/>
+                <TableView fx:id="recentTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="recentDateColumn" text="FECHA" prefWidth="100" sortable="false"/>
+                        <TableColumn fx:id="recentClientColumn" text="CLIENTE" prefWidth="200" sortable="false"
+                                     styleClass="strong"/>
+                        <TableColumn fx:id="recentAmountColumn" text="MONTO" prefWidth="110" sortable="false"
+                                     styleClass="money"/>
+                    </columns>
+                </TableView>
+            </VBox>
+            <VBox spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Vencidos y por vencer (7 días)" styleClass="section-title"/>
+                <TableView fx:id="dueTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="dueClientColumn" text="CLIENTE" prefWidth="200" sortable="false"
+                                     styleClass="strong"/>
+                        <TableColumn fx:id="dueDateColumn" text="VENCE" prefWidth="100" sortable="false"/>
+                        <TableColumn fx:id="dueBalanceColumn" text="SALDO" prefWidth="110" sortable="false"
+                                     styleClass="money"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

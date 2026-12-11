@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Módulo de pagos -->
+<BorderPane styleClass="module"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hagydev.kentdesktop.modules.PaymentsController">
+
+    <top>
+        <VBox styleClass="module-header">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="Pagos" styleClass="module-title"/>
+                    <Label text="Abonos registrados por los cobradores" styleClass="module-subtitle"/>
+                </VBox>
+                <Button minWidth="-Infinity" text="+ Registrar pago" styleClass="btn-primary" onAction="#handleNew"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <TextField fx:id="searchField" promptText="Buscar por cliente, cobrador, #crédito o fecha"
+                           prefWidth="340"/>
+                <Label fx:id="countLabel" styleClass="muted" minWidth="-Infinity">
+                    <HBox.margin><Insets left="6"/></HBox.margin>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button minWidth="-Infinity" fx:id="editButton" text="Editar monto" styleClass="btn-secondary" onAction="#handleEdit"/>
+                <Button minWidth="-Infinity" fx:id="deleteButton" text="Eliminar" styleClass="btn-danger" onAction="#handleDelete"/>
+                <Button minWidth="-Infinity" text="Actualizar" styleClass="btn-secondary" onAction="#handleRefresh"/>
+            </HBox>
+
+            <Label fx:id="noticeLabel" styleClass="notice" visible="false"
+                   maxWidth="Infinity" wrapText="true"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="table" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="55" maxWidth="70" styleClass="id-cell"/>
+                <TableColumn fx:id="dateColumn" text="FECHA" prefWidth="100"/>
+                <TableColumn fx:id="creditColumn" text="CRÉDITO" prefWidth="80"/>
+                <TableColumn fx:id="clientColumn" text="CLIENTE" prefWidth="200" styleClass="strong"/>
+                <TableColumn fx:id="collectorColumn" text="COBRADOR" prefWidth="180"/>
+                <TableColumn fx:id="amountColumn" text="MONTO" prefWidth="110" styleClass="money"/>
+                <TableColumn fx:id="createdColumn" text="REGISTRADO" prefWidth="140"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- Panel lateral de alta / edición -->
+    <right>
+        <VBox fx:id="formPanel" styleClass="form-panel" prefWidth="340" minWidth="310">
+            <BorderPane.margin><Insets left="16"/></BorderPane.margin>
+
+            <HBox alignment="CENTER_LEFT">
+                <Label fx:id="formTitle" styleClass="form-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button minWidth="-Infinity" text="×" styleClass="btn-icon" onAction="#handleCancel"/>
+            </HBox>
+
+            <Label fx:id="editHint" styleClass="form-info" maxWidth="Infinity" wrapText="true"
+                   text="Solo se puede modificar el monto del pago."/>
+
+            <VBox styleClass="field">
+                <Label text="Crédito *" styleClass="field-label"/>
+                <ComboBox fx:id="creditCombo" promptText="Selecciona un crédito activo" maxWidth="Infinity"/>
+            </VBox>
+            <Label fx:id="creditInfo" styleClass="form-info" maxWidth="Infinity" wrapText="true"/>
+            <VBox styleClass="field">
+                <Label text="Cobrador *" styleClass="field-label"/>
+                <ComboBox fx:id="collectorCombo" promptText="Selecciona el cobrador" maxWidth="Infinity"/>
+            </VBox>
+            <VBox styleClass="field">
+                <Label text="Monto *" styleClass="field-label"/>
+                <TextField fx:id="amountField" promptText="Ej. 300"/>
+                <Label text="Se precarga con la cuota del crédito; puedes cambiarlo."
+                       styleClass="field-hint" wrapText="true"/>
+            </VBox>
+
+            <Label fx:id="formError" styleClass="form-error" visible="false"
+                   maxWidth="Infinity" wrapText="true"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <HBox spacing="8" alignment="CENTER_RIGHT">
+                <Button minWidth="-Infinity" text="Cancelar" styleClass="btn-secondary" onAction="#handleCancel"/>
+                <Button minWidth="-Infinity" fx:id="saveButton" text="Guardar" styleClass="btn-primary" onAction="#handleSave"/>
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>

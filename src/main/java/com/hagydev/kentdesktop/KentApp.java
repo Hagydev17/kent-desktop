@@ -1,19 +1,19 @@
 package com.hagydev.kentdesktop;
 
+import com.hagydev.kentdesktop.ui.Navigator;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 public class KentApp extends Application {
 
     @Override
-    public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("login.fxml"));
-        Scene scene = new Scene(loader.load());
+    public void start(Stage stage) {
         stage.setTitle("Kent System");
-        stage.setResizable(false);
-        stage.setScene(scene);
+        /* Sin barra nativa de Windows: se usa la barra propia de WindowChrome (tema oscuro) */
+        stage.initStyle(StageStyle.UNDECORATED);
+        Navigator.init(stage);
+        Navigator.showLogin(null);
         stage.show();
     }
 

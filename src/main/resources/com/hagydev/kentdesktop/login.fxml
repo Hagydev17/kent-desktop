@@ -1,47 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.Button?>
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
 
+<!-- Pantalla de inicio de sesión. Estilos en styles.css -->
 <VBox alignment="CENTER" spacing="14" prefWidth="400" prefHeight="500"
-      style="-fx-background-color: #f0f2f5; -fx-padding: 60 50 60 50;"
+      styleClass="login-root"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.hagydev.kentdesktop.auth.LoginController">
 
-    <Label text="Kent System"
-           style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1a1a2e;"/>
+    <Label text="Kent System" styleClass="login-title"/>
+    <Label text="Sistema de Gestión de Créditos" styleClass="login-subtitle"/>
 
-    <Label text="Sistema de Gestión de Créditos"
-           style="-fx-font-size: 13px; -fx-text-fill: #6b7280;"/>
+    <!-- Aviso informativo (por ejemplo, sesión expirada) -->
+    <Label fx:id="noticeLabel" styleClass="notice, notice-info"
+           visible="false" maxWidth="300" wrapText="true"/>
 
-    <VBox spacing="4" maxWidth="300">
+    <VBox styleClass="field" maxWidth="300">
         <VBox.margin>
-            <Insets top="20"/>
+            <Insets top="14"/>
         </VBox.margin>
-        <Label text="Usuario" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #374151;"/>
-        <TextField fx:id="usernameField" promptText="Ingresa tu usuario"
-                   style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #d1d5db; -fx-padding: 8 12;"/>
+        <Label text="Usuario" styleClass="field-label"/>
+        <TextField fx:id="usernameField" promptText="Ingresa tu usuario" onAction="#focusPassword"/>
     </VBox>
 
-    <VBox spacing="4" maxWidth="300">
-        <Label text="Contraseña" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #374151;"/>
-        <PasswordField fx:id="passwordField" promptText="Ingresa tu contraseña"
-                       style="-fx-background-radius: 6; -fx-border-radius: 6; -fx-border-color: #d1d5db; -fx-padding: 8 12;"
-                       onAction="#handleLogin"/>
+    <VBox styleClass="field" maxWidth="300">
+        <Label text="Contraseña" styleClass="field-label"/>
+        <PasswordField fx:id="passwordField" promptText="Ingresa tu contraseña" onAction="#handleLogin"/>
     </VBox>
 
-    <Label fx:id="errorLabel" text=""
-           style="-fx-text-fill: #dc2626; -fx-font-size: 12px;"
-           visible="false" managed="false"
-           maxWidth="300" wrapText="true"/>
+    <Label fx:id="errorLabel" styleClass="login-error"
+           visible="false" maxWidth="300" wrapText="true"/>
 
     <Button fx:id="loginButton" text="Ingresar" onAction="#handleLogin"
-            prefWidth="300" prefHeight="38"
-            style="-fx-background-color: #1a1a2e; -fx-text-fill: white; -fx-font-size: 14px;
-                   -fx-background-radius: 6; -fx-cursor: hand;"/>
+            styleClass="btn-primary" prefWidth="300" prefHeight="38"/>
 
 </VBox>

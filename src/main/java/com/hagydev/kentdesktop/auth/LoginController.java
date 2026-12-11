@@ -1,30 +1,47 @@
 package com.hagydev.kentdesktop.auth;
 
 import com.hagydev.kentdesktop.http.ApiClient;
+import com.hagydev.kentdesktop.http.ApiClient.ForbiddenException;
 import com.hagydev.kentdesktop.http.ApiClient.UnauthorizedException;
 import com.hagydev.kentdesktop.http.SessionManager;
+import com.hagydev.kentdesktop.ui.Async;
+import com.hagydev.kentdesktop.ui.Errors;
+import com.hagydev.kentdesktop.ui.Navigator;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
-
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public class LoginController {
 
     @FXML private TextField usernameField;
     @FXML private PasswordField passwordField;
     @FXML private Label errorLabel;
+    @FXML private Label noticeLabel;
     @FXML private Button loginButton;
 
-    private final ApiClient apiClient = new ApiClient();
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+    private final ApiClient apiClient = ApiClient.getInstance();
+
+    @FXML
+    public void initialize() {
+        /* Los mensajes ocultos no ocupan espacio en el layout */
+        errorLabel.managedProperty().bind(errorLabel.visibleProperty());
+        noticeLabel.managedProperty().bind(noticeLabel.visibleProperty());
+        Platform.runLater(usernameField::requestFocus);
+    }
+
+    /* Mensaje informativo, por ejemplo cuando la sesión expiró */
+    public void setNotice(String message) {
+        noticeLabel.setText(message);
+        noticeLabel.setVisible(true);
+    }
+
+    @FXML
+    private void focusPassword() {
+        passwordField.requestFocus();
+    }
 
     @FXML
     private void handleLogin() {
@@ -38,35 +55,20 @@ public class LoginController {
 
         setFormEnabled(false);
         hideError();
+        noticeLabel.setVisible(false);
 
         /* Llamada HTTP en hilo separado para no bloquear el UI thread */
-        executor.submit(() -> {
-            try {
-                String token = apiClient.login(username, password);
-                SessionManager.getInstance().setToken(token);
-                Platform.runLater(this::navigateToMain);
-            } catch (UnauthorizedException e) {
-                Platform.runLater(() -> showError("Usuario o contraseña incorrectos"));
-            } catch (Exception e) {
-                Platform.runLater(() -> showError("No se pudo conectar al servidor"));
-            } finally {
-                Platform.runLater(() -> setFormEnabled(true));
-            }
+        Async.run(() -> apiClient.login(username, password), token -> {
+            SessionManager.getInstance().start(token, username);
+            Navigator.showMain();
+        }, e -> {
+            setFormEnabled(true);
+            if (e instanceof UnauthorizedException) showError("Usuario o contraseña incorrectos");
+            else if (e instanceof ForbiddenException) showError("El usuario está inactivo o no tiene acceso");
+            else showError(Errors.describe(e));
+            passwordField.requestFocus();
+            passwordField.selectAll();
         });
-    }
-
-    private void navigateToMain() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/hagydev/kentdesktop/main.fxml"));
-            Stage stage = (Stage) loginButton.getScene().getWindow();
-            stage.setScene(new Scene(loader.load()));
-            stage.setResizable(true);
-            stage.setWidth(1000);
-            stage.setHeight(700);
-            stage.centerOnScreen();
-        } catch (Exception e) {
-            showError("Error al cargar la pantalla principal");
-        }
     }
 
     private void showError(String message) {
@@ -82,6 +84,6 @@ public class LoginController {
         usernameField.setDisable(!enabled);
         passwordField.setDisable(!enabled);
         loginButton.setDisable(!enabled);
-        loginButton.setText(enabled ? "Ingresar" : "Cargando...");
+        loginButton.setText(enabled ? "Ingresar" : "Ingresando...");
     }
 }

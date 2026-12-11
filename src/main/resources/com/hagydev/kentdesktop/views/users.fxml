@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Módulo de usuarios (solo SUPER_ADMIN) -->
+<BorderPane styleClass="module"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.hagydev.kentdesktop.modules.UsersController">
+
+    <top>
+        <VBox styleClass="module-header">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox HBox.hgrow="ALWAYS">
+                    <Label text="Usuarios" styleClass="module-title"/>
+                    <Label text="Accesos al sistema: administradores y cobradores" styleClass="module-subtitle"/>
+                </VBox>
+                <Button minWidth="-Infinity" text="+ Nuevo usuario" styleClass="btn-primary" onAction="#handleNew"/>
+            </HBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="8">
+                <TextField fx:id="searchField" promptText="Buscar por nombre, usuario o rol" prefWidth="300"/>
+                <Label fx:id="countLabel" styleClass="muted" minWidth="-Infinity">
+                    <HBox.margin><Insets left="6"/></HBox.margin>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button minWidth="-Infinity" fx:id="editButton" text="Editar" styleClass="btn-secondary" onAction="#handleEdit"/>
+                <Button minWidth="-Infinity" fx:id="deleteButton" text="Eliminar" styleClass="btn-danger" onAction="#handleDelete"/>
+                <Button minWidth="-Infinity" text="Actualizar" styleClass="btn-secondary" onAction="#handleRefresh"/>
+            </HBox>
+
+            <Label fx:id="noticeLabel" styleClass="notice" visible="false"
+                   maxWidth="Infinity" wrapText="true"/>
+        </VBox>
+    </top>
+
+    <center>
+        <TableView fx:id="table" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID" prefWidth="60" maxWidth="80" styleClass="id-cell"/>
+                <TableColumn fx:id="nameColumn" text="NOMBRE" prefWidth="220" styleClass="strong"/>
+                <TableColumn fx:id="userNameColumn" text="USUARIO" prefWidth="150"/>
+                <TableColumn fx:id="roleColumn" text="ROL" prefWidth="130"/>
+                <TableColumn fx:id="statusColumn" text="ESTADO" prefWidth="100"/>
+                <TableColumn fx:id="createdColumn" text="ALTA" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- Panel lateral de alta / edición -->
+    <right>
+        <VBox fx:id="formPanel" styleClass="form-panel" prefWidth="330" minWidth="300">
+            <BorderPane.margin><Insets left="16"/></BorderPane.margin>
+
+            <HBox alignment="CENTER_LEFT">
+                <Label fx:id="formTitle" styleClass="form-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button minWidth="-Infinity" text="×" styleClass="btn-icon" onAction="#handleCancel"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <VBox styleClass="field" HBox.hgrow="ALWAYS" prefWidth="150">
+                    <Label text="Nombre(s) *" styleClass="field-label"/>
+                    <TextField fx:id="firstNameField"/>
+                </VBox>
+                <VBox styleClass="field" HBox.hgrow="ALWAYS" prefWidth="150">
+                    <Label text="Apellidos *" styleClass="field-label"/>
+                    <TextField fx:id="lastNameField"/>
+                </VBox>
+            </HBox>
+            <VBox styleClass="field">
+                <Label text="Usuario *" styleClass="field-label"/>
+                <TextField fx:id="userNameField" promptText="Sin espacios, ej. jperez"/>
+            </VBox>
+            <VBox styleClass="field">
+                <Label text="Contraseña" styleClass="field-label"/>
+                <PasswordField fx:id="passwordField"/>
+                <Label fx:id="passwordHint" styleClass="field-hint" wrapText="true"/>
+            </VBox>
+            <VBox styleClass="field">
+                <Label text="Rol *" styleClass="field-label"/>
+                <ComboBox fx:id="roleCombo" maxWidth="Infinity"/>
+            </VBox>
+            <CheckBox fx:id="activeCheck" text="Usuario activo (puede iniciar sesión)"/>
+
+            <Label fx:id="formError" styleClass="form-error" visible="false"
+                   maxWidth="Infinity" wrapText="true"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <HBox spacing="8" alignment="CENTER_RIGHT">
+                <Button minWidth="-Infinity" text="Cancelar" styleClass="btn-secondary" onAction="#handleCancel"/>
+                <Button minWidth="-Infinity" fx:id="saveButton" text="Guardar" styleClass="btn-primary" onAction="#handleSave"/>
+            </HBox>
+        </VBox>
+    </right>
+</BorderPane>

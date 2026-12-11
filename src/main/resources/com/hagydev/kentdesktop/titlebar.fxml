@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<!--
+  Barra de título propia (la ventana no usa la barra nativa de Windows).
+  Solo la zona "dragArea" mueve la ventana; los botones quedan aparte para que
+  un clic en ellos no dispare el arrastre ni el doble clic de maximizar.
+-->
+<HBox styleClass="title-bar" alignment="CENTER_LEFT"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.hagydev.kentdesktop.ui.TitleBarController">
+
+    <HBox fx:id="dragArea" styleClass="title-drag" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+        <Label text="K" styleClass="title-logo"/>
+        <Label fx:id="titleLabel" styleClass="title-text"/>
+    </HBox>
+
+    <Button fx:id="minimizeButton" styleClass="window-button" focusTraversable="false"
+            onAction="#handleMinimize">
+        <graphic><Region styleClass="window-icon, icon-minimize"/></graphic>
+    </Button>
+    <Button fx:id="maximizeButton" styleClass="window-button" focusTraversable="false"
+            onAction="#handleMaximize">
+        <graphic><Region fx:id="maximizeIcon" styleClass="window-icon, icon-maximize"/></graphic>
+    </Button>
+    <Button fx:id="closeButton" styleClass="window-button, window-close" focusTraversable="false"
+            onAction="#handleClose">
+        <graphic><Region styleClass="window-icon, icon-close"/></graphic>
+    </Button>
+</HBox>
